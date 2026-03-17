@@ -65,18 +65,23 @@ export default function Home() {
         </section>
 
         <div className="mt-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+          <a
+            href="/learn"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-xs text-zinc-500 dark:text-zinc-400 underline hover:text-zinc-700 dark:hover:text-zinc-300 transition-colors"
+          >
             Learn how we count contributions
-          </p>
+          </a>
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs text-zinc-500 dark:text-zinc-400">Less</span>
             <div className="flex gap-1" aria-hidden>
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-zinc-200 dark:bg-zinc-700/50" />
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-red-500 dark:bg-red-600" />
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-orange-500 dark:bg-orange-500" />
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-yellow-500 dark:bg-yellow-500" />
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-green-500 dark:bg-green-500" />
-              <div className="w-3 h-3 sm:w-4 sm:h-4 rounded-sm bg-green-700 dark:bg-green-800" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-zinc-100 dark:bg-zinc-800/60" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-red-500 dark:bg-red-600" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-orange-500 dark:bg-orange-500" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-yellow-500 dark:bg-yellow-500" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-emerald-400 dark:bg-emerald-600" />
+              <div className="w-2.5 h-2.5 rounded-[2px] bg-emerald-700 dark:bg-emerald-500" />
             </div>
             <span className="text-xs text-zinc-500 dark:text-zinc-400">More</span>
           </div>

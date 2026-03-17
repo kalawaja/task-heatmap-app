@@ -17,9 +17,9 @@ export function YearSwitcher({ years, selectedYear, onSelectYear }: Props) {
             type="button"
             onClick={() => onSelectYear(y)}
             className={`
-              cursor-pointer transition-colors
+              cursor-pointer transition-all duration-200
               ${isSelected
-                ? "font-bold text-blue-500 border-b-2 border-blue-500 dark:border-blue-400 dark:text-blue-400"
+                ? "font-semibold text-zinc-900 dark:text-white border-b-2 border-zinc-300 dark:border-white pb-0.5 shadow-[0_1px_0_0_rgba(255,255,255,0.5)] dark:shadow-[0_1px_0_0_rgba(255,255,255,0.6)]"
                 : "text-gray-400 hover:text-zinc-900 dark:hover:text-zinc-100"
               }
             `}

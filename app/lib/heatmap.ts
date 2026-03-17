@@ -19,6 +19,38 @@ export function getLevel(day: Day): 0 | 1 | 2 | 3 | 4 | 5 {
   return 5;
 }
 
+/** Contribution level 0–5: 0 = no tasks, 1 = 0%, 2 = 1–49%, 3 = 50%, 4 = 51–99%, 5 = 100% */
+export function getContributionLevel(day: Day): 0 | 1 | 2 | 3 | 4 | 5 {
+  const total = day.tasks.length;
+  if (total === 0) return 0;
+  const rate = getCompletionRate(day)!;
+  if (rate === 0) return 1;
+  if (rate < 0.5) return 2;
+  if (rate === 0.5) return 3;
+  if (rate < 1) return 4;
+  return 5;
+}
+
+/** 0 = empty, 1 = red (0%), 2 = orange (1–49%), 3 = yellow (50%), 4–5 = green shades (51%+) */
+export function getContributionColorClass(level: 0 | 1 | 2 | 3 | 4 | 5): string {
+  switch (level) {
+    case 0:
+      return "bg-zinc-100 dark:bg-zinc-800/60";
+    case 1:
+      return "bg-red-500 dark:bg-red-600";
+    case 2:
+      return "bg-orange-500 dark:bg-orange-500";
+    case 3:
+      return "bg-yellow-500 dark:bg-yellow-500";
+    case 4:
+      return "bg-emerald-400 dark:bg-emerald-600";
+    case 5:
+      return "bg-emerald-700 dark:bg-emerald-500";
+    default:
+      return "bg-zinc-100 dark:bg-zinc-800/60";
+  }
+}
+
 export function getLevelColorClass(level: 0 | 1 | 2 | 3 | 4 | 5): string {
   switch (level) {
     case 0:
@@ -139,17 +171,20 @@ export function buildGridCellsForYear(year: number): (string | null)[][] {
   return grid;
 }
 
-/** For the year grid, get column index of the first column for each month (0–11). Used for month label row. */
+/** For the year grid, get column index of the first column for each month (0–11) of the selected year only. */
 export function getMonthColumnStarts(year: number): number[] {
   const jan1 = new Date(year, 0, 1);
+  const dec31 = new Date(year, 11, 31);
   const weekStart = new Date(jan1);
   weekStart.setDate(jan1.getDate() - jan1.getDay());
   const starts: number[] = new Array(12);
   for (let col = 0; col < WEEKS_IN_YEAR; col++) {
     const d = new Date(weekStart);
     d.setDate(weekStart.getDate() + col * 7);
-    const month = d.getMonth();
-    if (starts[month] === undefined) starts[month] = col;
+    if (d >= jan1 && d <= dec31) {
+      const month = d.getMonth();
+      if (starts[month] === undefined) starts[month] = col;
+    }
   }
   return starts;
 }
