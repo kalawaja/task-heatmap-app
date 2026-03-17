@@ -1,8 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Heatmap App
 
-## Getting Started
+A Next.js app that visualizes your daily task completion as a year-long heatmap. Track tasks by day and see at a glance how consistent you are over time.
 
-First, run the development server:
+## Features
+
+### Monthly heatmap layout
+
+- The heatmap is split into **12 monthly sections**, one per month.
+- Each day is a **perfect square cell**, so the grid stays readable and consistent on any screen size.
+- Monthly sections make it easy to see which months were strong and which need attention.
+
+### Completion-based coloring
+
+- Each day is colored by **how many tasks you completed** that day:
+  - **No tasks** → light/empty
+  - **0% completed** → red
+  - **1–49%** → orange
+  - **50%** → yellow
+  - **51–99%** → green
+  - **100%** → dark green
+- A **Less … More** legend at the bottom of the page shows these levels. Use the **“Learn how we count contributions”** link (opens in a new tab) for a full explanation and the exact formula.
+
+### Today’s stats
+
+- A **“Today”** section shows your progress for the current day: total tasks, completed count, and a progress bar.
+- This gives you a quick summary without opening the day.
+
+### Responsive design
+
+- The heatmap is **fully responsive** and works on mobile and desktop. Layout and day cells scale so the experience stays clear on small and large screens.
+
+---
+
+## How to use
+
+### Interacting with the heatmap
+
+- **Click a day** to open a detail view: see all tasks for that day, add new tasks, and mark tasks complete or delete them.
+- **Understand the colors**: use the Less … More legend to see what each shade means. Darker green = more tasks completed that day; red = no tasks done.
+- **Navigate between years**: use the year selector to switch the heatmap to a different year (when available).
+
+### Monthly sections
+
+- The year is shown in **monthly blocks**. This helps you spot patterns (e.g. busy months vs. lighter ones) and see task completion over the full year at a glance.
+
+### Today’s summary and indicators
+
+- **Today’s stats** show how many tasks you have and how many are done, plus a visual progress bar.
+- The **progress bar** reflects the same completion rate as the heatmap (completed ÷ total). Use it with the heatmap colors to understand what “good” looks like for a day.
+
+---
+
+## Getting started
+
+Run the development server:
 
 ```bash
 npm run dev
@@ -14,23 +65,15 @@ pnpm dev
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Edit the app by modifying `app/page.tsx`; the page updates as you save.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Learn more
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Learn Next.js](https://nextjs.org/learn)
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy with the [Vercel Platform](https://vercel.com/new). See the [Next.js deployment docs](https://nextjs.org/docs/app/building-your-application/deploying) for details.
